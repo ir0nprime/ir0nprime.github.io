@@ -65,7 +65,7 @@
       "description": "تطبيق بيحفظ حالات واتساب والصور والفيديو في معرض الموبايل، من غير إعلانات.",
       "softwareVersion": "1.6.0",
       "fileSize": "24.0MB",
-      "downloadUrl": "https://github.com/ir0nprime/prime-status-releases/releases/download/v1.6.0/PrimeHub-1.6.0.apk",
+      "downloadUrl": "/dl/PrimeHub.apk",
       "installUrl": "https://github.com/ir0nprime/prime-status-releases/releases/tag/v1.6.0",
       "screenshot": "https://ir0nprime.github.io/og.png",
       "image": "https://ir0nprime.github.io/icon.png",
@@ -171,7 +171,7 @@ html:not(.js) body:has(#contact:target) [data-panel="contact"]{background:var(--
 .panel:focus{outline:none}
 .wrap{max-width:960px;margin:0 auto;padding:clamp(20px,3.4vw,44px) clamp(16px,3vw,32px) clamp(24px,3vw,36px)}
 .wrap--narrow{max-width:720px}
-.eyebrow{font-size:var(--fs-micro);font-weight:800;color:var(--muted)}
+.eyebrow{font-size:var(--fs-micro);font-weight:800;color:var(--muted)}.btn.is-busy,.btn.is-done,.btn.is-fail{position:relative;overflow:hidden}.btn .dlbar{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:rgba(0,0,0,.22);transition:width .18s linear;pointer-events:none}.btn.is-done .dlbar{width:100%!important;background:rgba(0,0,0,.14)}.btn.is-fail .dlbar{width:0!important}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--prime);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font-size:var(--fs-micro);font-weight:800;line-height:1.4}
 .tag{display:inline-flex;align-items:center;background:var(--yellow);color:#111;border:2px solid var(--ink);border-radius:8px;padding:1px 8px;font-size:var(--fs-micro);font-weight:800;line-height:1.5}
 h1{font-size:var(--fs-display);font-weight:900;line-height:1.05;letter-spacing:0;direction:ltr;text-align:right}
@@ -294,7 +294,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <div class="verrow"><span class="tag" data-version>الإصدار 1.6.0</span></div>
 <div class="meta"><span data-size dir="ltr">24.0 MB</span><span>أندرويد</span></div>
 <div class="bubble">
-<a class="btn btn--block" data-download href="https://github.com/ir0nprime/prime-status-releases/releases/download/v1.6.0/PrimeHub-1.6.0.apk" rel="noopener noreferrer">
+<a class="btn btn--block" data-download href="/dl/PrimeHub.apk" rel="noopener noreferrer">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
 نزّل التطبيق
 </a>
@@ -329,7 +329,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <span>أندرويد</span>
 </div>
 <div class="bubble">
-<a class="btn btn--block" data-download href="https://github.com/ir0nprime/prime-status-releases/releases/download/v1.6.0/PrimeHub-1.6.0.apk" rel="noopener noreferrer">
+<a class="btn btn--block" data-download href="/dl/PrimeHub.apk" rel="noopener noreferrer">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
 تحميل ملف APK
 </a>
@@ -363,7 +363,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <span>أندرويد</span>
 </div>
 <div class="bubble">
-<a class="btn btn--block" data-download href="https://github.com/ir0nprime/prime-status-releases/releases/download/v2.29.0/PrimeCharge-2.29.0.apk" rel="noopener noreferrer">
+<a class="btn btn--block" data-download href="/dl/PrimeCharge.apk" rel="noopener noreferrer">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
 تحميل ملف APK
 </a>
@@ -479,12 +479,73 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
         if(g[i]['@type']==='SoftwareApplication'){
           g[i].softwareVersion=String(rel.tag_name||'').replace(/^v/,'');
           g[i].fileSize=fmt(apk.size).replace(' ','');
-          g[i].downloadUrl=apk.browser_download_url;
-          g[i].installUrl='https://github.com/'+repo+'/releases/tag/'+rel.tag_name;
+          g[i].downloadUrl=location.origin+'/dl/PrimeHub.apk';
+          if(g[i].installUrl) delete g[i].installUrl;
         }
       }
       el.textContent=JSON.stringify(d);
     }catch(e){}
+  }
+
+  var DL_ON=true;
+  function dlHex(buf){ var b=new Uint8Array(buf), out='', i; for(i=0;i<b.length;i++){ out+=('0'+b[i].toString(16)).slice(-2); } return out; }
+  function dlLabel(el,text,state){
+    if(!el.__txt){ var tn=null; Array.prototype.slice.call(el.childNodes).forEach(function(n){ if(n.nodeType===3 && n.textContent.trim()) tn=n; }); if(!tn){ tn=document.createTextNode(''); el.appendChild(tn); } el.__txt=tn; }
+    el.__txt.textContent=text;
+    el.classList.remove('is-busy','is-done','is-fail');
+    if(state) el.classList.add('is-'+state);
+  }
+  function dlBar(el){ var b=el.querySelector('.dlbar'); if(!b){ b=document.createElement('span'); b.className='dlbar'; b.setAttribute('aria-hidden','true'); el.insertBefore(b,el.firstChild); } return b; }
+  function dlStart(el,st){
+    if(el.dataset.state==='busy') return;
+    el.dataset.state='busy';
+    var b=dlBar(el), total=st.size||0, got=0, chunks=[];
+    function pct(p){ b.style.width=(p>100?100:p)+'%'; }
+    pct(0); dlLabel(el,'بيتحمّل… 0%','busy');
+    fetch(st.mirror,{cache:'no-store'}).then(function(res){
+      if(!res.ok) throw new Error('http '+res.status);
+      var len=parseInt(res.headers.get('content-length')||'0',10);
+      if(len>0) total=len;
+      var reader=res.body.getReader();
+      function pump(){
+        return reader.read().then(function(r){
+          if(r.done) return;
+          chunks.push(r.value); got+=r.value.length;
+          if(total){ var p=Math.round(got*100/total); pct(p); dlLabel(el,'بيتحمّل… '+p+'%','busy'); }
+          else { dlLabel(el,'بيتحمّل…','busy'); }
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function(){
+      var buf=new Uint8Array(got), off=0, i;
+      for(i=0;i<chunks.length;i++){ buf.set(chunks[i],off); off+=chunks[i].length; }
+      if(total && got!==total) throw new Error('size');
+      if(st.size && got!==st.size) throw new Error('size-mismatch');
+      if(!st.digest) return {buf:buf};
+      if(!window.crypto||!crypto.subtle) throw new Error('nocrypto');
+      return crypto.subtle.digest('SHA-256',buf).then(function(d){
+        if(dlHex(d)!==st.digest) throw new Error('digest');
+        return {buf:buf};
+      });
+    }).then(function(r){
+      var blob=new Blob([r.buf],{type:'application/vnd.android.package-archive'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url; a.download=st.name||'app.apk'; a.rel='noopener';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); },60000);
+      pct(100); dlLabel(el,'الملف جاهز — افتحه وركّبه','done');
+      el.dataset.state='done';
+    }).catch(function(err){
+      el.dataset.state='fail'; pct(0);
+      var m=err&&err.message;
+      if(m==='digest'||m==='size-mismatch'){
+        dlLabel(el,'الملف بيتحدّث — جرّب بعد شوية','fail');
+      } else {
+        dlLabel(el,'التحميل اتقطع — دوس تاني','fail');
+      }
+    });
   }
   fetch('https://api.github.com/repos/'+repo+'/releases?per_page=30',{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():null}).then(function(list){
     if(!list||!list.length) return;
@@ -508,6 +569,13 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
         }catch(e){}
       }
       if(apk.browser_download_url) each('[data-download]',function(el){el.setAttribute('href',apk.browser_download_url)});
+      var st={mirror:'/dl/'+String(prefix).replace(/-$/,'')+'.apk',size:apk.size,digest:String(apk.digest||'').replace(/^sha256:/,''),name:String(apk.name||'')};
+      each('[data-download]',function(el){
+        el.setAttribute('href',st.mirror);
+        if(el.__dlBound) return;
+        el.__dlBound=1;
+        el.addEventListener('click',function(ev){ if(!DL_ON) return; ev.preventDefault(); dlStart(el,st); });
+      });
       if(prefix==='PrimeHub-') ld(rel,apk);
     });
   }).catch(function(){});
