@@ -109,10 +109,10 @@ display:grid;grid-template-rows:1fr auto;
 -webkit-font-smoothing:antialiased;
 }
 main{position:relative;overflow:hidden;min-height:0}
-.panel{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column}
+.panel{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;background:var(--paper)}
 .panel>.wrap{margin-top:auto;margin-bottom:auto;width:100%}
 .panel[hidden]{display:none}
-.panel:target{display:flex}
+html:not(.js) .panel:target{display:flex}
 .theme-toggle{position:fixed;top:12px;left:12px;z-index:60;width:40px;height:40px;display:grid;place-items:center;padding:0;border:var(--bd);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .12s ease}
 .theme-toggle svg{width:18px;height:18px;display:block}
 html:not([data-theme="dark"]) .theme-toggle .i-sun{display:none}
@@ -279,7 +279,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <div class="wrap wrap--narrow">
 <div class="band">
 <div class="halftone"></div>
-<h1>Prime</h1>
+<h1><span aria-hidden="true">𝑩𝑬𝑹𝑳𝑰𝑵</span><span class="sr">Prime</span></h1>
 <p class="handle">@ir0nprime</p>
 </div>
 <div class="card" style="margin-top:20px" data-app="PrimeHub-">
@@ -396,7 +396,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <div class="pcard-media"><img src="developer.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <div class="pcard-body">
 <span class="pchip pchip--yellow">المطوّر</span>
-<h2 class="pcard-title" style="font-size:26px">Prime</h2>
+<h2 class="pcard-title" style="font-size:26px"><span aria-hidden="true">𝑩𝑬𝑹𝑳𝑰𝑵</span><span class="sr">Prime</span></h2>
 <p class="pcard-sub"><span>@ir0nprime</span></p>
 <p class="dev-quote"></p>
 </div>
@@ -474,9 +474,15 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
   document.querySelectorAll('[data-goto]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); show(a.dataset.goto); if(history.replaceState) history.replaceState(null,'','#'+a.dataset.goto); });
   });
-  var h = (location.hash || '').replace('#','');
-  if(h==='channel'||h==='contact') h='developer';
-  if(panels[h]) show(h);
+  function fromHash(){
+    var h = (location.hash || '').replace('#','');
+    if(h==='channel'||h==='contact') h='developer';
+    return panels[h] ? h : null;
+  }
+  var h0 = fromHash();
+  if(h0) show(h0);
+  window.addEventListener('hashchange', function(){ show(fromHash() || 'home'); });
+  window.addEventListener('pageshow', function(e){ if(e.persisted) show(fromHash() || 'home'); });
 })();
 </script>
 <script>
