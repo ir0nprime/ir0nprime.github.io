@@ -186,6 +186,9 @@ p,li{font-size:var(--fs-body)}
 .band>*{position:relative;z-index:1}
 .band,.band h1,.band .handle,.band p{color:#fff}
 .band .handle{opacity:.92}
+.about-line{margin-top:26px;font-size:clamp(17px,4.3vw,21px);font-weight:700;line-height:1.75;letter-spacing:0;text-align:start;color:var(--ink);text-wrap:pretty}
+.about-photo{margin-top:18px;border:var(--bd);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top}
 .card{background:var(--card);border:var(--bd);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(14px,2.4vw,20px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;font:inherit;font-size:var(--fs-body);font-weight:900;color:#fff;background:var(--prime);border:var(--bd);border-radius:12px;box-shadow:var(--shadow-sm);text-decoration:none;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
@@ -283,25 +286,9 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <h1>Prime</h1>
 <p class="handle">@ir0nprime</p>
 </div>
-<div class="card" style="margin-top:20px" data-app="PrimeHub-">
-<div class="app-head">
-<img class="app-icon" src="hub-icon-96.png" alt="" aria-hidden="true" width="60" height="60">
-<div>
-<h2 style="font-size:var(--fs-h3)">Prime Hub</h2>
-<p class="lead" style="font-size:var(--fs-micro);font-weight:700">حالات واتساب في معرضك</p>
-</div>
-</div>
-<p>بيحفظ حالات واتساب، صور وفيديو، في معرض الموبايل. من غير إعلانات.</p>
-<div class="verrow"><span class="tag" data-version>الإصدار 1.6.0</span></div>
-<div class="meta"><span data-size dir="ltr">24.0 MB</span><span>أندرويد</span></div>
-<div class="bubble">
-<a class="btn btn--block" data-download href="/dl/PrimeHub.apk" rel="noopener noreferrer">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-dl"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></g><path class="i-ok" d="m4.5 12.5 5 5L19.5 6.5"/></svg>
-نزّل التطبيق
-</a>
-</div>
-<a class="btn btn--ghost btn--block" href="#apps" data-goto="apps" style="margin-top:12px">كل المشاريع ولقطات الشاشة</a>
-</div>
+<p class="about-line">أنا مجرد طالب في مرحلة الثانوية، بعمل أدوات بحل بيها مشاكل بتقابلني</p>
+<div class="about-photo"><img src="developer.jpg" alt="" width="300" height="375" decoding="async" fetchpriority="high"></div>
+<a class="btn btn--block" href="#apps" data-goto="apps" style="margin-top:22px">شوف المشاريع</a>
 <p class="eyebrow" style="margin-top:18px;text-align:center">Prime · 2026</p>
 </div>
 </section>
