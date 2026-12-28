@@ -96,12 +96,14 @@ main{position:relative;overflow:hidden;min-height:0}
 .panel>.wrap{margin-top:auto;margin-bottom:auto;width:100%}
 .panel[hidden]{display:none}
 .panel:target{display:flex}
-.dev-top{display:flex;align-items:center;gap:16px}
-.dev-photo{position:relative;width:84px;height:84px;flex:0 0 84px;border:var(--bd);border-radius:50%;overflow:hidden;background:var(--prime);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:#fff;font-weight:900;font-size:30px;line-height:1}
+.dev-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:8px 0 4px}
+.dev-photo{position:relative;width:112px;height:112px;flex:0 0 auto;border:var(--bd);border-radius:50%;overflow:hidden;background:var(--prime);box-shadow:var(--shadow);display:grid;place-items:center;color:#fff;font-weight:900;font-size:42px;line-height:1}
 .dev-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.dev-text{min-width:0}
-.dev-text h2{margin:0}
-@media (max-width:430px){.dev-top{gap:12px}.dev-photo{width:72px;height:72px;flex-basis:72px;font-size:26px}}
+.dev-text{min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.dev-text h2{margin:0;font-size:var(--fs-h2)}
+.dev-quote{margin:0;max-width:34ch;font-size:var(--fs-body);font-weight:700;line-height:1.5;color:var(--ink)}
+.dev-quote:empty{display:none}
+@media (max-width:430px){.dev-top{gap:14px;padding-top:2px}.dev-photo{width:96px;height:96px;font-size:36px}}
 html:not(.js) body:has(#channel:target) #developer,
 html:not(.js) body:has(#contact:target) #developer{display:flex}
 a.tab{text-decoration:none}
@@ -325,8 +327,8 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <div class="dev-top">
 <div class="dev-photo" aria-hidden="true"><span>P</span><img src="developer.jpg" alt="" onerror="this.remove()"></div>
 <div class="dev-text">
-<h2>المطوّر</h2>
-<p class="lead" style="margin-top:6px">ببني تطبيقات أندرويد من الأول للآخر: التصميم والكود والإصدار. Prime Hub وPrime Charge من شغلي، وبشرح اللي بتعلمه على يوتيوب.</p>
+<h2>Prime</h2>
+<p class="dev-quote"></p>
 </div>
 </div>
 <div class="links" style="margin-top:22px">
