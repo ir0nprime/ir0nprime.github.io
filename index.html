@@ -134,7 +134,7 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
 .pcard{position:relative;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:4px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 var(--ink);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
 .pcard-media{position:relative;aspect-ratio:4/5;overflow:hidden;border-bottom:4px solid var(--ink);background:var(--paper)}
 .pcard-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
-.pcard-media--ico{aspect-ratio:auto;height:120px;display:grid;place-items:center}
+.pcard-media--ico{aspect-ratio:auto;height:96px;display:grid;place-items:center}
 .pico{width:58px;height:58px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
 .pico svg{width:30px;height:30px}
 .pico--prime{background:var(--prime);color:#fff;box-shadow:4px 4px 0 var(--ink)}
@@ -143,7 +143,8 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
 .pchip{display:inline-block;align-self:flex-start;background:var(--prime);color:#fff;font-size:11px;font-weight:700;line-height:1.6;letter-spacing:0;padding:4px 10px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin-bottom:4px}
 .pchip--yellow{background:var(--yellow);color:#111}
 .pcard-title{margin:0;font-size:21px;line-height:1.35;font-weight:900;letter-spacing:0}
-.pcard-sub{margin:0;font-size:13px;line-height:1.65;color:var(--muted);letter-spacing:0;word-break:break-word}
+.pcard-sub{margin:0;font-size:13px;line-height:1.65;color:var(--muted);letter-spacing:0;word-break:break-word;text-align:start}
+.pcard-sub span{direction:ltr;unicode-bidi:isolate}
 .dev-quote{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:600;letter-spacing:0;color:var(--ink)}
 .dev-quote:empty{display:none}
 @media (hover:hover){
@@ -382,29 +383,29 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <div class="pcard-body">
 <span class="pchip pchip--yellow">المطوّر</span>
 <h2 class="pcard-title" style="font-size:26px">Prime</h2>
-<p class="pcard-sub" dir="ltr">@ir0nprime</p>
+<p class="pcard-sub"><span>@ir0nprime</span></p>
 <p class="dev-quote"></p>
 </div>
 </article>
 <a class="pcard" href="https://ir0nprime.github.io/" rel="noopener noreferrer">
 <div class="pcard-media pcard-media--ico"><span class="pico pico--prime" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a9 9 0 0 1 0 18a9 9 0 0 1 0-18z"/></svg></span></div>
-<div class="pcard-body"><h3 class="pcard-title">الموقع</h3><p class="pcard-sub" dir="ltr">ir0nprime.github.io</p></div>
+<div class="pcard-body"><h3 class="pcard-title">الموقع</h3><p class="pcard-sub"><span>ir0nprime.github.io</span></p></div>
 </a>
 <a class="pcard" href="https://github.com/ir0nprime" rel="noopener noreferrer">
 <div class="pcard-media pcard-media--ico"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.6 1 .6 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span></div>
-<div class="pcard-body"><h3 class="pcard-title">جيت هاب</h3><p class="pcard-sub" dir="ltr">ir0nprime</p></div>
+<div class="pcard-body"><h3 class="pcard-title">جيت هاب</h3><p class="pcard-sub"><span>ir0nprime</span></p></div>
 </a>
 <a class="pcard" href="https://www.instagram.com/ir0n_prime/" rel="noopener noreferrer">
 <div class="pcard-media pcard-media--ico"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></span></div>
-<div class="pcard-body"><h3 class="pcard-title">إنستجرام</h3><p class="pcard-sub" dir="ltr">@ir0n_prime</p></div>
+<div class="pcard-body"><h3 class="pcard-title">إنستجرام</h3><p class="pcard-sub"><span>@ir0n_prime</span></p></div>
 </a>
 <a class="pcard" href="https://t.me/IR0N_PRIME" rel="noopener noreferrer">
 <div class="pcard-media pcard-media--ico"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.1 12.7 2.6 11.3c-1-.3-1-1 .2-1.4l18-6.9c.8-.3 1.5.2 1.1 1.3z"/></svg></span></div>
-<div class="pcard-body"><h3 class="pcard-title">تيليجرام</h3><p class="pcard-sub" dir="ltr">@IR0N_PRIME</p></div>
+<div class="pcard-body"><h3 class="pcard-title">تيليجرام</h3><p class="pcard-sub"><span>@IR0N_PRIME</span></p></div>
 </a>
 <a class="pcard" href="https://www.youtube.com/@mofta7Elmobarmej" rel="noopener noreferrer">
 <div class="pcard-media pcard-media--ico"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg></span></div>
-<div class="pcard-body"><h3 class="pcard-title">يوتيوب</h3><p class="pcard-sub" dir="ltr">@mofta7Elmobarmej</p></div>
+<div class="pcard-body"><h3 class="pcard-title">يوتيوب</h3><p class="pcard-sub"><span>@mofta7Elmobarmej</span></p></div>
 </a>
 </div>
 </section>
