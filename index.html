@@ -162,6 +162,10 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 @media(min-width:1100px){
 .wrap{padding-top:clamp(28px,3vw,52px)}
 }
+:root{--dockh:78px}
+.panel>.wrap{padding-bottom:calc(var(--dockh) + 14px)}
+@media(min-width:760px){:root{--dockh:86px}}
+@media(min-width:1200px){.wrap{max-width:1180px}.wrap--narrow{max-width:880px}.dock{max-width:760px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
