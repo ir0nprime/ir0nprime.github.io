@@ -99,13 +99,13 @@ main{position:relative;overflow:hidden;min-height:0}
 a.tab{text-decoration:none}
 html:not(.js) .panel[hidden]{display:flex}
 html:not(.js) .panel:not(:target){display:none}
-html:not(.js) #panel-home{display:flex}
-html:not(.js) body:has(.panel:target) #panel-home{display:none}
+html:not(.js) #home{display:flex}
+html:not(.js) body:has(.panel:target) #home{display:none}
 html:not(.js) .tab[aria-selected="true"]{background:transparent;color:var(--paper);border-color:transparent}
-html:not(.js) body:has(#panel-home:target) [data-panel="home"],
-html:not(.js) body:has(#panel-apps:target) [data-panel="apps"],
-html:not(.js) body:has(#panel-channel:target) [data-panel="channel"],
-html:not(.js) body:has(#panel-contact:target) [data-panel="contact"]{background:var(--prime);color:#fff;border-color:var(--prime)}
+html:not(.js) body:has(#home:target) [data-panel="home"],
+html:not(.js) body:has(#apps:target) [data-panel="apps"],
+html:not(.js) body:has(#channel:target) [data-panel="channel"],
+html:not(.js) body:has(#contact:target) [data-panel="contact"]{background:var(--prime);color:#fff;border-color:var(--prime)}
 .panel:focus{outline:none}
 .wrap{max-width:960px;margin:0 auto;padding:clamp(20px,3.4vw,44px) clamp(16px,3vw,32px) clamp(24px,3vw,36px)}
 .wrap--narrow{max-width:720px}
@@ -188,27 +188,27 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 @media(min-width:760px){.shots--six{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1100px){.shots--six{grid-template-columns:repeat(3,1fr);gap:14px}.shots--six figcaption{font-size:var(--fs-micro)}}
 @media(min-width:1100px){
-#panel-apps .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3vw,40px);align-items:start}
-#panel-apps .card>.app-head{grid-column:1;grid-row:1;margin:0}
-#panel-apps .card>.app-head>div{min-width:0}
-#panel-apps .card>p:not(.eyebrow){grid-column:2;grid-row:1;max-width:none;margin:0}
-#panel-apps .card>.bubble{grid-column:1;grid-row:2;max-width:none;margin-top:20px}
-#panel-apps .card>.btn--block{grid-column:1;grid-row:2;max-width:none;margin-top:20px}
-#panel-apps .card>.verrow{grid-column:2;grid-row:2;margin-top:16px}
-#panel-apps .card>.meta{grid-column:2;grid-row:3;margin-top:10px}
-#panel-apps .card>p.eyebrow{grid-column:2;grid-row:4;margin-top:12px}
-#panel-apps .card>h3{grid-column:1/-1;grid-row:5;margin-top:28px}
-#panel-apps .card>.shots{grid-column:1/-1;grid-row:6}
+#apps .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3vw,40px);align-items:start}
+#apps .card>.app-head{grid-column:1;grid-row:1;margin:0}
+#apps .card>.app-head>div{min-width:0}
+#apps .card>p:not(.eyebrow){grid-column:2;grid-row:1;max-width:none;margin:0}
+#apps .card>.bubble{grid-column:1;grid-row:2;max-width:none;margin-top:20px}
+#apps .card>.btn--block{grid-column:1;grid-row:2;max-width:none;margin-top:20px}
+#apps .card>.verrow{grid-column:2;grid-row:2;margin-top:16px}
+#apps .card>.meta{grid-column:2;grid-row:3;margin-top:10px}
+#apps .card>p.eyebrow{grid-column:2;grid-row:4;margin-top:12px}
+#apps .card>h3{grid-column:1/-1;grid-row:5;margin-top:28px}
+#apps .card>.shots{grid-column:1/-1;grid-row:6}
 }
-#panel-apps>.wrap{margin-top:0;margin-bottom:0;padding-bottom:calc(var(--dockh) + 48px)}
-#panel-apps .card>p{max-width:72ch}
-#panel-apps .bubble{max-width:420px}
-#panel-apps .card>.btn--block{max-width:420px}
+#apps>.wrap{margin-top:0;margin-bottom:0;padding-bottom:calc(var(--dockh) + 48px)}
+#apps .card>p{max-width:72ch}
+#apps .bubble{max-width:420px}
+#apps .card>.btn--block{max-width:420px}
 </style>
 </head>
 <body>
 <main>
-<section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1">
+<section class="panel" id="home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1">
 <div class="wrap wrap--narrow">
 <div class="band">
 <div class="halftone"></div>
@@ -238,7 +238,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <p class="eyebrow" style="margin-top:18px;text-align:center">Prime · 2026</p>
 </div>
 </section>
-<section class="panel" id="panel-apps" role="tabpanel" aria-labelledby="tab-apps" tabindex="-1" hidden>
+<section class="panel" id="apps" role="tabpanel" aria-labelledby="tab-apps" tabindex="-1" hidden>
 <div class="wrap">
 <h2>الإصدارات</h2>
 <p class="lead" style="margin-top:6px">كل تطبيق في بلوك واحد: آخر إصدار نزل فعلًا، تاريخه، حجمه، والتحميل من هنا على طول.</p>
@@ -329,7 +329,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 </div>
 </div>
 </section>
-<section class="panel" id="panel-channel" role="tabpanel" aria-labelledby="tab-channel" tabindex="-1" hidden>
+<section class="panel" id="channel" role="tabpanel" aria-labelledby="tab-channel" tabindex="-1" hidden>
 <div class="wrap wrap--narrow">
 <h2>مفتاح المبرمج</h2>
 <p class="lead" style="margin-top:6px">شورتس بالمصري عن أمن الكود وأدوات الذكاء الاصطناعي للمبتدئين.</p>
@@ -348,7 +348,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <p class="eyebrow" style="margin-top:16px">فيديو جديد كل فترة، والشرح دايمًا من الصفر.</p>
 </div>
 </section>
-<section class="panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="-1" hidden>
+<section class="panel" id="contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="-1" hidden>
 <div class="wrap wrap--narrow">
 <h2>التواصل</h2>
 <p class="lead" style="margin-top:6px">أسرع طريقة توصلني: تيليجرام أو إنستجرام.</p>
@@ -378,19 +378,19 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 </main>
 <nav class="dockbar" aria-label="أقسام الموقع">
 <div class="dock" role="tablist" aria-orientation="horizontal">
-<a class="tab" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" href="#home" data-panel="home">
+<a class="tab" id="tab-home" role="tab" aria-selected="true" aria-controls="home" href="#home" data-panel="home">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
 الرئيسية
 </a>
-<a class="tab" id="tab-apps" role="tab" aria-selected="false" aria-controls="panel-apps" href="#apps" data-panel="apps">
+<a class="tab" id="tab-apps" role="tab" aria-selected="false" aria-controls="apps" href="#apps" data-panel="apps">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
 التطبيقات
 </a>
-<a class="tab" id="tab-channel" role="tab" aria-selected="false" aria-controls="panel-channel" href="#channel" data-panel="channel">
+<a class="tab" id="tab-channel" role="tab" aria-selected="false" aria-controls="channel" href="#channel" data-panel="channel">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5L10 15.5z" fill="currentColor" stroke="none"/></svg>
 القناة
 </a>
-<a class="tab" id="tab-contact" role="tab" aria-selected="false" aria-controls="panel-contact" href="#contact" data-panel="contact">
+<a class="tab" id="tab-contact" role="tab" aria-selected="false" aria-controls="contact" href="#contact" data-panel="contact">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.6A8.5 8.5 0 1 1 21 12z"/></svg>
 التواصل
 </a>
@@ -401,7 +401,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
   document.documentElement.classList.add('js');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var panels = {};
-  document.querySelectorAll('.panel').forEach(function(p){ panels[p.id.replace('panel-','')] = p; });
+  document.querySelectorAll('.panel').forEach(function(p){ panels[p.id] = p; });
   function show(name, focusTab){
     if(!panels[name]) name = 'home';
     tabs.forEach(function(t){
