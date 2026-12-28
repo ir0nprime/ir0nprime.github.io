@@ -133,7 +133,7 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
 @media (min-width:1000px){.devcards{grid-template-columns:repeat(3,1fr)}.devcards>.pcard:first-child{order:9}}
 .pcard{position:relative;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:4px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 var(--ink);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
 .pcard-media{position:relative;aspect-ratio:4/5;overflow:hidden;border-bottom:4px solid var(--ink);background:var(--paper)}
-.pcard-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.pcard-media img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .3s ease}
 .pcard-media--ico{aspect-ratio:auto;height:96px;display:grid;place-items:center}
 .pico{width:58px;height:58px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
 .pico svg{width:30px;height:30px}
@@ -151,7 +151,7 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
 .pcard:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--ink)}
 .pcard:hover .pcard-media img{transform:scale(1.06)}
 }
-@media (min-width:768px){.pcard{box-shadow:10px 10px 0 var(--ink)}}
+@media (min-width:768px){.pcard{box-shadow:10px 10px 0 var(--ink)}}.devcards>.pcard:not(:first-child){flex-direction:row;align-items:stretch}.devcards>.pcard:not(:first-child) .pcard-media--ico{width:92px;flex:0 0 92px;height:auto;border-bottom:0;border-inline-end:4px solid var(--ink)}.devcards>.pcard:not(:first-child) .pcard-body{justify-content:center;padding:14px 18px}@media (min-width:768px){.devcards>.pcard:not(:first-child){flex-direction:column}.devcards>.pcard:not(:first-child) .pcard-media--ico{width:auto;flex:none;height:96px;border-bottom:4px solid var(--ink);border-inline-end:0}.devcards>.pcard:not(:first-child) .pcard-body{justify-content:flex-start;padding:22px 24px 24px}}
 #developer{background-image:radial-gradient(circle,rgba(204,1,21,.16) 1px,transparent 1.2px);background-size:10px 10px}
 html:not(.js) body:has(#channel:target) #developer,
 html:not(.js) body:has(#contact:target) #developer{display:flex}
