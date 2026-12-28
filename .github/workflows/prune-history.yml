@@ -1,0 +1,45 @@
+name: prune-history
+
+on:
+  schedule:
+    - cron: "23 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prune-history
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Rewrite history when the repo passes the threshold
+        env:
+          THRESHOLD_MB: "300"
+        run: |
+          set -euo pipefail
+          git gc --prune=now >/dev/null 2>&1 || true
+          kb=$(du -sk .git | cut -f1)
+          mb=$((kb/1024))
+          echo "repo .git size: ${mb} MB (threshold ${THRESHOLD_MB} MB)"
+          if [ "$mb" -lt "$THRESHOLD_MB" ]; then
+            echo "under threshold, nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan prune-tmp
+          git add -A
+          git commit -m "prune history: single snapshot of the current site"
+          git branch -D main
+          git branch -m main
+          git push --force origin main
+          echo "history rewritten: the repo is now one commit holding the current site"
