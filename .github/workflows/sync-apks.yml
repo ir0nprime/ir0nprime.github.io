@@ -3,6 +3,11 @@ name: sync-apks
 on:
   schedule:
     - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "dl/**"
+      - ".github/workflows/sync-apks.yml"
   workflow_dispatch:
 
 permissions:
