@@ -1,0 +1,76 @@
+name: sync-apks
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-apks
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Mirror the latest release assets into dl/
+        env:
+          SRC_REPO: ir0nprime/prime-status-releases
+        run: |
+          set -euo pipefail
+          mkdir -p dl
+          curl -fsSL -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${SRC_REPO}/releases?per_page=30" -o /tmp/releases.json
+          echo "releases fetched: $(jq 'length' /tmp/releases.json)"
+          changed=0
+          for app in PrimeHub PrimeCharge; do
+            sel=$(jq -c --arg p "${app}-" '[ .[] | {tag: .tag_name, asset: ([.assets[]? | select(.name | startswith($p))][0])} | select(.asset != null) ][0]' /tmp/releases.json)
+            if [ "$sel" = "null" ] || [ -z "$sel" ]; then
+              echo "$app: no release asset found, skipping"
+              continue
+            fi
+            url=$(echo "$sel" | jq -r '.asset.browser_download_url')
+            digest=$(echo "$sel" | jq -r '.asset.digest // ""')
+            size=$(echo "$sel" | jq -r '.asset.size')
+            tag=$(echo "$sel" | jq -r '.tag')
+            echo "$app: latest $tag, $size bytes, digest ${digest:-none}"
+            tmp=$(mktemp)
+            curl -fsSL --retry 3 -o "$tmp" "$url"
+            actual=$(sha256sum "$tmp" | cut -d' ' -f1)
+            if [ -n "$digest" ]; then
+              want=${digest#sha256:}
+              if [ "$actual" != "$want" ]; then
+                echo "::error::$app digest mismatch: api=$want downloaded=$actual"
+                rm -f "$tmp"
+                exit 1
+              fi
+              echo "$app: digest verified"
+            else
+              echo "::warning::$app has no published digest, mirroring unverified"
+            fi
+            target="dl/${app}.apk"
+            if [ -f "$target" ] && cmp -s "$tmp" "$target"; then
+              echo "$app: dl/${app}.apk already current"
+            else
+              cp "$tmp" "$target"
+              echo "$app: replaced $target"
+              changed=1
+            fi
+            rm -f "$tmp"
+          done
+          if [ "$changed" -eq 0 ]; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dl
+          git commit -m "sync APK mirror from releases"
+          git push
+          echo "mirror updated and pushed"
