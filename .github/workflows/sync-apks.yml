@@ -26,16 +26,21 @@ jobs:
 
       - name: Mirror the latest release assets into dl/
         env:
-          SRC_REPO: ir0nprime/prime-status-releases
+          SRC_REPOS: "ir0nprime/prime-status-releases ir0nprime/sohba-releases"
+          APPS: "PrimeHub PrimeCharge Sohba"
         run: |
           set -euo pipefail
           mkdir -p dl
-          curl -fsSL -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${SRC_REPO}/releases?per_page=30" -o /tmp/releases.json
-          echo "releases fetched: $(jq 'length' /tmp/releases.json)"
+          : > /tmp/releases.jsonl
+          for repo in ${SRC_REPOS}; do
+            curl -fsSL -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${repo}/releases?per_page=30" -o /tmp/r.json
+            echo "${repo}: $(jq 'length' /tmp/r.json) releases"
+            jq -c '.[]' /tmp/r.json >> /tmp/releases.jsonl
+          done
           changed=0
-          for app in PrimeHub PrimeCharge; do
-            sel=$(jq -c --arg p "${app}-" '[ .[] | {tag: .tag_name, asset: ([.assets[]? | select(.name | startswith($p))][0])} | select(.asset != null) ][0]' /tmp/releases.json)
+          for app in ${APPS}; do
+            sel=$(jq -s -c --arg p "${app}-" '[ .[] | {tag: .tag_name, published: .published_at, asset: ([.assets[]? | select(.name | startswith($p))][0])} | select(.asset != null) ] | sort_by(.published) | last // null' /tmp/releases.jsonl)
             if [ "$sel" = "null" ] || [ -z "$sel" ]; then
               echo "$app: no release asset found, skipping"
               continue
