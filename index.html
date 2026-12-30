@@ -273,6 +273,21 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 #apps .card>p{max-width:72ch}
 #apps .bubble{max-width:420px}
 #apps .card>.btn--block{max-width:420px}
+
+/* ---- ratings: a section of the site, drawn in the same language ---- */
+.rate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.rate b{font-size:clamp(30px,8vw,40px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.rate small{color:var(--muted);font-weight:800;font-size:var(--fs-micro)}
+.stars{display:inline-flex;gap:3px;align-items:center}
+.stars svg{width:17px;height:17px;display:block}
+.stars .s-on{fill:var(--yellow);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.stars .s-off{fill:transparent;stroke:var(--muted);stroke-width:2;stroke-linejoin:round;opacity:.55}
+.rev{border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
+.rev:first-of-type{border-top:2px solid var(--ink)}
+.rev-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--fs-micro);font-weight:800}
+.rev-head time{color:var(--muted);font-weight:700}
+.rev-text{margin-top:6px;font-size:var(--fs-body)}
+.rate-empty{margin-top:6px;color:var(--muted);font-weight:700}
 </style>
 </head>
 <body>
@@ -413,6 +428,51 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 </div>
 </div>
 </section>
+
+<section class="panel" id="ratings" role="tabpanel" aria-labelledby="tab-ratings" tabindex="-1" hidden>
+<div class="wrap">
+<h2>التقييمات</h2>
+<p class="lead" style="margin-top:6px">التقييمات دي من ناس بتستخدم التطبيقات فعلًا.</p>
+<div class="stack" style="margin-top:18px">
+
+<article class="card" id="rate-hub" data-rate="prime-hub">
+<div class="app-head">
+<img class="app-icon" src="primehub-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<div>
+<h3>Prime Hub</h3>
+<p class="lead" style="font-size:var(--fs-micro);font-weight:700">حالات واتساب في معرضك</p>
+</div>
+</div>
+<div class="rate" data-rate-summary><b>—</b></div>
+<div data-rate-reviews></div>
+</article>
+
+<article class="card" id="rate-charge" data-rate="prime-charge">
+<div class="app-head">
+<img class="app-icon" src="primecharge-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<div>
+<h3>Prime Charge</h3>
+<p class="lead" style="font-size:var(--fs-micro);font-weight:700">الشحن والحرارة على مزاجك</p>
+</div>
+</div>
+<div class="rate" data-rate-summary><b>—</b></div>
+<div data-rate-reviews></div>
+</article>
+
+<article class="card" id="rate-sohba" data-rate="sohba">
+<div class="app-head">
+<img class="app-icon" src="sohba-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<div>
+<h3>صحبة</h3>
+<p class="lead" style="font-size:var(--fs-micro);font-weight:700">حكايات قصيرة بغلاف وصوت</p>
+</div>
+</div>
+<div class="rate" data-rate-summary><b>—</b></div>
+<div data-rate-reviews></div>
+</article>
+</div>
+</div>
+</section>
 <section class="panel" id="developer" role="tabpanel" aria-labelledby="tab-developer" tabindex="-1" hidden>
 <div class="wrap wrap--narrow">
 <div class="devcards">
@@ -459,6 +519,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
 المشاريع
 </a>
+<a class="tab" id="tab-ratings" role="tab" aria-selected="false" aria-controls="ratings" href="#ratings" data-panel="ratings" tabindex="-1"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg> التقييمات </a>
 <a class="tab" id="tab-developer" role="tab" aria-selected="false" aria-controls="developer" href="#developer" data-panel="developer" tabindex="-1">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></svg>
 المطوّر
@@ -665,6 +726,73 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
     else if(mq.addListener) mq.addListener(onChange);
   }
   paint();
+})();
+</script>
+
+<script>
+(function(){
+  var API = 'https://prime-reviews.robinn101y.workers.dev/api/v1/apps/';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-rate]'));
+  function starRow(n){
+    var out = '';
+    for (var i = 1; i <= 5; i++){
+      out += '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="' + (i <= n ? 's-on' : 's-off') +
+             '" d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+    }
+    return '<span class="stars" role="img" aria-label="' + n + ' من 5">' + out + '</span>';
+  }
+  function countLabel(n){
+    if (n === 0) return 'لسه مفيش تقييم';
+    if (n === 1) return 'تقييم واحد';
+    if (n === 2) return 'تقييمين';
+    if (n <= 10) return n + ' تقييمات';
+    return n + ' تقييم';
+  }
+  function day(iso){
+    try { return new Intl.DateTimeFormat('ar-EG', {day:'numeric', month:'long', year:'numeric'}).format(new Date(iso)); }
+    catch(e){ return (iso || '').slice(0, 10); }
+  }
+  function drawSummary(card, r){
+    var box = card.querySelector('[data-rate-summary]');
+    if (!box) return;
+    if (!r || !r.has_ratings || !r.count){
+      box.innerHTML = '<span class="rate-empty">' + countLabel(0) + '</span>';
+      return;
+    }
+    var avg = (Math.round(r.average * 10) / 10).toFixed(1);
+    box.innerHTML = '<b>' + avg + '</b>' + starRow(Math.round(r.average)) +
+                    '<small>' + countLabel(r.count) + '</small>';
+  }
+  function drawReviews(card, list){
+    var box = card.querySelector('[data-rate-reviews]');
+    if (!box) return;
+    if (!list || !list.length){ box.innerHTML = ''; return; }
+    box.innerHTML = list.map(function(rv){
+      var text = rv.text ? '<p class="rev-text"></p>' : '';
+      return '<div class="rev"><div class="rev-head">' + starRow(rv.stars) +
+             '<span></span><time>' + day(rv.created_at) + '</time></div>' + text + '</div>';
+    }).join('');
+    // text goes in through textContent so nothing in a review can become markup
+    var nodes = box.querySelectorAll('.rev');
+    for (var i = 0; i < nodes.length; i++){
+      var rv = list[i];
+      var nameEl = nodes[i].querySelector('.rev-head span');
+      if (nameEl) nameEl.textContent = rv.name || 'مستخدم';
+      var p = nodes[i].querySelector('.rev-text');
+      if (p) p.textContent = rv.text;
+    }
+  }
+  cards.forEach(function(card){
+    var slug = card.getAttribute('data-rate');
+    fetch(API + slug + '/rating', {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ drawSummary(card, j && j.ratings); })
+      .catch(function(){});
+    fetch(API + slug + '/reviews', {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ drawReviews(card, j && j.reviews); })
+      .catch(function(){});
+  });
 })();
 </script>
 </body>
