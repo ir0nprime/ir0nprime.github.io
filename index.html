@@ -288,6 +288,13 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 .rev-head time{color:var(--muted);font-weight:700}
 .rev-text{margin-top:6px;font-size:var(--fs-body)}
 .rate-empty{margin-top:6px;color:var(--muted);font-weight:700}
+
+/* four tabs have to sit on one row on a phone: equal columns, icon over label */
+@media (max-width:560px){
+  .dock{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:100%;padding:6px}
+  .dock .tab{flex-direction:column;gap:3px;min-width:0;min-height:54px;padding:6px 2px;font-size:11.5px}
+  .dock .tab svg{width:20px;height:20px}
+}
 </style>
 </head>
 <body>
