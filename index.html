@@ -301,7 +301,8 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 .proj .app-icon{width:56px;height:56px;flex:0 0 auto}
 .proj-t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .proj-t b{font-size:calc(var(--fs-body) + 2px);font-weight:900}
-.proj-t small{color:var(--muted);font-weight:700;font-size:var(--fs-micro)}
+.proj-t{align-items:flex-start;text-align:start}
+.proj-t small{color:var(--muted);font-weight:700;font-size:var(--fs-micro);white-space:normal;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
 .proj-go{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);color:#111}
 .proj-go svg{width:18px;height:18px}
 @media (hover:hover){.proj:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}}
@@ -355,7 +356,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 </section>
 <section class="panel" id="apps" role="tabpanel" aria-labelledby="tab-apps" tabindex="-1" hidden>
 <div class="wrap">
-<h2>الإصدارات</h2>
+<h2>المشاريع</h2>
 <p class="lead" style="margin-top:6px">دوس على أي تطبيق تشوف تفاصيله ولقطاته، وتنزّل آخر إصدار، وتقيّم لو حبيت.</p>
 <div class="stack" style="margin-top:18px">
 <a class="card proj" href="#app-hub" data-goto="app-hub">
