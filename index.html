@@ -756,7 +756,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
     return n + ' تقييم';
   }
   function day(iso){
-    try { return new Intl.DateTimeFormat('ar-EG', {day:'numeric', month:'long', year:'numeric'}).format(new Date(iso)); }
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {day:'numeric', month:'long', year:'numeric'}).format(new Date(iso)); }
     catch(e){ return (iso || '').slice(0, 10); }
   }
   function drawSummary(card, r){
