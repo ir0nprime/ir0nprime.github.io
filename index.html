@@ -224,7 +224,7 @@ p,li{font-size:var(--fs-body)}
 .stack{display:grid;gap:16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 nav.dockbar{background:var(--ink);padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right))}
-.dock{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:640px;margin:0 auto}
+.dock{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;max-width:640px;margin:0 auto}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:4px 6px;border:2px solid transparent;border-radius:12px;background:transparent;color:var(--paper);font:inherit;font-size:12px;font-weight:800;line-height:1.2;cursor:pointer}
 .tab svg{width:22px;height:22px}
 .tab[aria-selected="true"]{background:var(--prime);color:#fff;border-color:var(--prime)}
@@ -291,7 +291,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 
 /* four tabs have to sit on one row on a phone: equal columns, icon over label */
 @media (max-width:560px){
-  .dock{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:100%;padding:6px}
+  .dock{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;width:100%;max-width:100%;padding:6px}
   .dock .tab{flex-direction:column;gap:3px;min-width:0;min-height:54px;padding:6px 2px;font-size:11.5px}
   .dock .tab svg{width:20px;height:20px}
 }
