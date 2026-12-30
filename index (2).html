@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('theme');
+    if(t!=='dark'&&t!=='light'){
+      t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+    }
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','light');}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prime — ir0nprime</title>
+<meta name="description" content="تطبيقات Prime Hub و Prime Charge. أحدث إصدار لكل تطبيق مع الحجم والتاريخ وتنزيل مباشر.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F4F1E8">
+<link rel="canonical" href="https://ir0nprime.github.io/">
+<link rel="icon" href="primehub-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="primehub-icon.png">
+<link rel="preload" href="cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="developer.jpg" as="image" fetchpriority="high">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Prime — ir0nprime">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Prime — ir0nprime">
+<meta property="og:description" content="تطبيقات Prime Hub و Prime Charge. أحدث إصدار لكل تطبيق مع الحجم والتاريخ وتنزيل مباشر.">
+<meta property="og:url" content="https://ir0nprime.github.io/">
+<meta property="og:image" content="https://ir0nprime.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prime Hub — تطبيق حفظ حالات واتساب من ir0nprime">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prime — ir0nprime">
+<meta name="twitter:description" content="تطبيقات Prime Hub و Prime Charge. أحدث إصدار لكل تطبيق مع الحجم والتاريخ وتنزيل مباشر.">
+<meta name="twitter:image" content="https://ir0nprime.github.io/og.png">
+<script type="application/ld+json" id="ld-app">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ir0nprime.github.io/#person",
+      "name": "Prime",
+      "alternateName": "ir0nprime",
+      "url": "https://ir0nprime.github.io/",
+      "image": "https://ir0nprime.github.io/icon.png",
+      "sameAs": [
+        "https://www.instagram.com/ir0n_prime/",
+        "https://t.me/IR0N_PRIME",
+        "https://github.com/ir0nprime",
+        "https://www.youtube.com/@mofta7Elmobarmej"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ir0nprime.github.io/#prime-status",
+      "name": "Prime Hub",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "حفظ حالات واتساب",
+      "inLanguage": "ar",
+      "description": "تطبيق بيحفظ حالات واتساب والصور والفيديو في معرض الموبايل، من غير إعلانات.",
+      "softwareVersion": "1.9.3",
+      "fileSize": "24.8MB",
+      "downloadUrl": "/dl/PrimeHub.apk",
+      "installUrl": "https://github.com/ir0nprime/prime-status-releases/releases/tag/v1.9.3",
+      "screenshot": "https://ir0nprime.github.io/og.png",
+      "image": "https://ir0nprime.github.io/icon.png",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://ir0nprime.github.io/#person" },
+      "publisher": { "@id": "https://ir0nprime.github.io/#person" }
+    }
+  ]
+}
+</script>
+<style>
+@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url(cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url(cairo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+--paper:#F4F1E8;--ink:#111111;--prime:#CC0115;--yellow:#FFD400;--red:#FF3B30;
+--muted:#55554E;--card:#FFFFFF;
+color-scheme:light;
+--bd:3px solid var(--ink);--shadow:6px 6px 0 var(--ink);--shadow-sm:4px 4px 0 var(--ink);
+--r:16px;--r-sm:10px;
+--fs-display:clamp(34px,7.5vw,58px);
+--fs-h2:clamp(22px,3.4vw,30px);
+--fs-h3:clamp(17px,2vw,19px);
+--fs-body:clamp(15px,1.35vw,16.5px);
+--fs-micro:12.5px;
+}
+
+html[data-theme="dark"]{
+--paper:#131316;--ink:#F1EDE2;--card:#1D1D21;--muted:#A6A49B;
+--prime:#CC0115;--yellow:#FFD400;--red:#FF3B30;
+--bd:3px solid var(--ink);
+--shadow:6px 6px 0 #000000;--shadow-sm:4px 4px 0 #000000;
+color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+font-family:Cairo,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;
+background:var(--paper);color:var(--ink);line-height:1.6;
+height:100vh;height:100dvh;overflow:hidden;
+display:grid;grid-template-rows:1fr auto;
+-webkit-font-smoothing:antialiased;
+}
+main{position:relative;overflow:hidden;min-height:0}
+.panel{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;background:var(--paper)}
+.panel>.wrap{margin-top:auto;margin-bottom:auto;width:100%}
+.panel[hidden]{display:none}
+html:not(.js) .panel:target{display:flex}
+.theme-toggle{position:fixed;top:12px;left:12px;z-index:60;width:40px;height:40px;display:grid;place-items:center;padding:0;border:var(--bd);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .12s ease}
+.theme-toggle svg{width:18px;height:18px;display:block}
+html:not([data-theme="dark"]) .theme-toggle .i-sun{display:none}
+html[data-theme="dark"] .theme-toggle .i-moon{display:none}
+.theme-toggle:hover{transform:translateY(-1px)}
+.theme-toggle:active{transform:translateY(0)}
+.theme-toggle:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel:not([hidden]) .wrap>*{animation:rise .26s cubic-bezier(.22,.61,.36,1) both}
+.panel:not([hidden]) .wrap>*:nth-child(2){animation-delay:.04s}
+.panel:not([hidden]) .wrap>*:nth-child(3){animation-delay:.08s}
+.panel:not([hidden]) .wrap>*:nth-child(4){animation-delay:.12s}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.devcards{display:grid;grid-template-columns:1fr;gap:18px;margin-top:6px;align-items:start}
+@media (min-width:768px){.devcards{grid-template-columns:1fr 1fr;gap:24px}}
+@media (min-width:1000px){.devcards{grid-template-columns:repeat(3,1fr)}.devcards>.pcard:first-child{order:9}}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:4px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 var(--ink);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.pcard-media{position:relative;aspect-ratio:4/5;overflow:hidden;border-bottom:4px solid var(--ink);background:var(--paper)}
+.pcard-media img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .3s ease}
+.pcard-media--ico{aspect-ratio:auto;height:96px;display:grid;place-items:center}
+.pico{width:58px;height:58px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
+.pico svg{width:30px;height:30px}
+.pico--prime{background:var(--prime);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.pcard-body{padding:16px;display:flex;flex-direction:column;gap:6px}
+@media (min-width:768px){.pcard-body{padding:22px 24px 24px}}
+.pchip{display:inline-block;align-self:flex-start;background:var(--prime);color:#fff;font-size:11px;font-weight:700;line-height:1.6;letter-spacing:0;padding:4px 10px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin-bottom:4px}
+.pchip--yellow{background:var(--yellow);color:#111}
+.pcard-title{margin:0;font-size:21px;line-height:1.35;font-weight:900;letter-spacing:0}
+.pcard-sub{margin:0;font-size:13px;line-height:1.65;color:var(--muted);letter-spacing:0;word-break:break-word;text-align:start}
+.pcard-sub span{direction:ltr;unicode-bidi:isolate}
+.dev-quote{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:600;letter-spacing:0;color:var(--ink)}
+.dev-quote:empty{display:none}
+@media (hover:hover){
+.pcard:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--ink)}
+.pcard:hover .pcard-media img{transform:scale(1.06)}
+}
+@media (min-width:768px){.pcard{box-shadow:10px 10px 0 var(--ink)}}.devcards>.pcard:not(:first-child){flex-direction:row;align-items:stretch}.devcards>.pcard:not(:first-child) .pcard-media--ico{width:92px;flex:0 0 92px;height:auto;border-bottom:0;border-inline-end:4px solid var(--ink)}.devcards>.pcard:not(:first-child) .pcard-body{justify-content:center;padding:14px 18px}@media (min-width:768px){.devcards>.pcard:not(:first-child){flex-direction:column}.devcards>.pcard:not(:first-child) .pcard-media--ico{width:auto;flex:none;height:96px;border-bottom:4px solid var(--ink);border-inline-end:0}.devcards>.pcard:not(:first-child) .pcard-body{justify-content:flex-start;padding:22px 24px 24px}}
+#developer{background-image:radial-gradient(circle,rgba(204,1,21,.16) 1px,transparent 1.2px);background-size:10px 10px}
+html:not(.js) body:has(#channel:target) #developer,
+html:not(.js) body:has(#contact:target) #developer{display:flex}
+a.tab{text-decoration:none}
+html:not(.js) .panel[hidden]{display:flex}
+html:not(.js) .panel:not(:target){display:none}
+html:not(.js) #home{display:flex}
+html:not(.js) body:has(.panel:target) #home{display:none}
+html:not(.js) .tab[aria-selected="true"]{background:transparent;color:var(--paper);border-color:transparent}
+html:not(.js) body:has(#channel:target) [data-panel="developer"],
+html:not(.js) body:has(#contact:target) [data-panel="developer"],
+html:not(.js) body:has(#developer:target) [data-panel="developer"],
+html:not(.js) body:has(#home:target) [data-panel="home"],
+html:not(.js) body:has(#apps:target) [data-panel="apps"],
+html:not(.js) body:has(#channel:target) [data-panel="channel"],
+html:not(.js) body:has(#contact:target) [data-panel="contact"]{background:var(--prime);color:#fff;border-color:var(--prime)}
+.panel:focus{outline:none}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(20px,3.4vw,44px) clamp(16px,3vw,32px) clamp(24px,3vw,36px)}
+.wrap--narrow{max-width:720px}
+.eyebrow{font-size:var(--fs-micro);font-weight:800;color:var(--muted)}.btn.is-busy,.btn.is-done,.btn.is-fail{position:relative;overflow:hidden}.btn .dlbar{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:rgba(0,0,0,.22);transition:width .18s linear;pointer-events:none}.btn.is-done .dlbar{width:0!important;transition:none}.btn.is-fail .dlbar{width:0!important}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--prime);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font-size:var(--fs-micro);font-weight:800;line-height:1.4}
+.tag{display:inline-flex;align-items:center;background:var(--yellow);color:#111;border:2px solid var(--ink);border-radius:8px;padding:1px 8px;font-size:var(--fs-micro);font-weight:800;line-height:1.5}
+h1{font-size:var(--fs-display);font-weight:900;line-height:1.05;letter-spacing:0;direction:ltr;text-align:right}
+h2{font-size:var(--fs-h2);font-weight:900;line-height:1.25;letter-spacing:0}
+h3{font-size:var(--fs-h3);font-weight:800;line-height:1.3}
+p,li{font-size:var(--fs-body)}
+.lead{color:var(--muted);font-weight:500}
+.handle{direction:ltr;text-align:right;font-weight:800;font-size:var(--fs-body);color:var(--muted)}
+.halftone{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--ink) 1.4px,transparent 1.5px);background-size:9px 9px;opacity:.09;z-index:0}
+.band{position:relative;overflow:hidden;border:var(--bd);border-radius:var(--r);background:var(--prime);box-shadow:var(--shadow);padding:clamp(16px,3vw,26px)}
+.band>*{position:relative;z-index:1}
+.band,.band h1,.band .handle,.band p{color:#fff}
+.band .handle{opacity:.92}
+.about-line{margin-top:26px;font-size:clamp(17px,4.3vw,21px);font-weight:700;line-height:1.75;letter-spacing:0;text-align:start;color:var(--ink);text-wrap:pretty}
+.about-photo{margin-top:18px;border:var(--bd);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+.card{background:var(--card);border:var(--bd);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(14px,2.4vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;font:inherit;font-size:var(--fs-body);font-weight:900;color:#fff;background:var(--prime);border:var(--bd);border-radius:12px;box-shadow:var(--shadow-sm);text-decoration:none;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn--ghost{background:var(--card);color:var(--ink)}
+.btn--block{width:100%}
+.btn svg{width:20px;height:20px;flex:0 0 20px}.btn .i-ok{display:none}.btn.is-done .i-dl{display:none}.btn.is-done .i-ok{display:inline}
+.bubble{position:relative;margin-top:24px}
+
+.app-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.app-icon{width:60px;height:60px;flex:0 0 60px;border:var(--bd);border-radius:14px;box-shadow:var(--shadow-sm);object-fit:cover;background:var(--prime)}.app-icon--glyph{display:grid;place-items:center;background:var(--prime);color:#fff}.app-icon--glyph svg{width:32px;height:32px}
+.verrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:var(--fs-micro);font-weight:700;color:var(--muted)}
+.links{display:grid;gap:12px;margin-top:16px}
+.link{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;background:var(--card);border:var(--bd);border-radius:var(--r-sm);box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
+.link:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.link:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.link .ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:10px}
+.link .ico svg{width:22px;height:22px}
+.link .ico--prime{background:var(--prime);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.link .txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.link .t{font-weight:800;font-size:var(--fs-body);line-height:1.35}
+.link .s{direction:ltr;text-align:right;font-size:var(--fs-micro);color:var(--muted);font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.link .arrow{flex:0 0 auto;font-size:18px;font-weight:900}
+.link[aria-disabled="true"]{opacity:.6;box-shadow:none;cursor:not-allowed;background:var(--paper)}
+.link[aria-disabled="true"]:hover{transform:none;box-shadow:none}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.shots figure{margin:0;min-width:0}
+.shots img{width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;display:block;border:var(--bd);border-radius:10px;box-shadow:var(--shadow-sm);background:#0B0B0B}
+.shots figcaption{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:6px;line-height:1.35;overflow-wrap:anywhere}
+.stack{display:grid;gap:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+nav.dockbar{background:var(--ink);padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right))}
+.dock{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:640px;margin:0 auto}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:4px 6px;border:2px solid transparent;border-radius:12px;background:transparent;color:var(--paper);font:inherit;font-size:12px;font-weight:800;line-height:1.2;cursor:pointer}
+.tab svg{width:22px;height:22px}
+.tab[aria-selected="true"]{background:var(--prime);color:#fff;border-color:var(--prime)}
+.tab:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.tab:hover:not([aria-selected="true"]){color:var(--yellow)}
+@media(min-width:760px){
+.shots{gap:14px;grid-template-columns:repeat(4,1fr)}
+.shots figcaption{font-size:var(--fs-micro)}
+nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bottom))}
+.dock{display:flex;justify-content:center;gap:6px;background:var(--ink);border:var(--bd);border-radius:999px;padding:8px;box-shadow:var(--shadow);width:max-content;max-width:100%}
+.tab{flex-direction:row;gap:8px;min-height:48px;min-width:124px;padding:0 18px;font-size:14px}
+}
+@media(min-width:1100px){
+.wrap{padding-top:clamp(28px,3vw,52px)}
+}
+:root{--dockh:78px}
+.panel>.wrap{padding-bottom:calc(var(--dockh) + 14px)}
+@media(min-width:760px){:root{--dockh:86px}}
+@media(min-width:1200px){.wrap{max-width:1180px}.wrap--narrow{max-width:880px}.dock{max-width:760px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.app-icon--glyph{display:grid;place-items:center;background:var(--prime);color:#fff}
+.app-icon--glyph svg{width:30px;height:30px}
+.tag--off{background:var(--paper);color:var(--muted);border-color:var(--muted)}
+.btn--off{background:var(--paper);color:var(--muted);border-color:var(--muted);box-shadow:none;cursor:not-allowed}
+.btn--off:hover,.btn--off:active{transform:none;box-shadow:none}
+.shots img{background:var(--prime)}
+.shots--two{grid-template-columns:repeat(2,1fr)}
+.shots--two img{aspect-ratio:1080/2340;object-fit:cover;background:var(--card)}
+@media(min-width:760px){.shots--six{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.shots--six{grid-template-columns:repeat(3,1fr);gap:14px}.shots--six figcaption{font-size:var(--fs-micro)}}
+@media(min-width:1100px){
+#apps .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3vw,40px);align-items:start}
+#apps .card>.app-head{grid-column:1;grid-row:1;margin:0}
+#apps .card>.app-head>div{min-width:0}
+#apps .card>p:not(.eyebrow){grid-column:2;grid-row:1;max-width:none;margin:0}
+#apps .card>.bubble{grid-column:1;grid-row:2;max-width:none;margin-top:20px}
+#apps .card>.btn--block{grid-column:1;grid-row:2;max-width:none;margin-top:20px}
+#apps .card>.verrow{grid-column:2;grid-row:2;margin-top:16px}
+#apps .card>.meta{grid-column:2;grid-row:3;margin-top:10px}
+#apps .card>p.eyebrow{grid-column:2;grid-row:4;margin-top:12px}
+#apps .card>h3{grid-column:1/-1;grid-row:5;margin-top:28px}
+#apps .card>.shots{grid-column:1/-1;grid-row:6}
+}
+#apps>.wrap{margin-top:0;margin-bottom:0;padding-bottom:calc(var(--dockh) + 48px)}
+#apps .card>p{max-width:72ch}
+#apps .bubble{max-width:420px}
+#apps .card>.btn--block{max-width:420px}
+
+/* ---- ratings: a section of the site, drawn in the same language ---- */
+.rate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.rate b{font-size:clamp(30px,8vw,40px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.rate small{color:var(--muted);font-weight:800;font-size:var(--fs-micro)}
+.stars{display:inline-flex;gap:3px;align-items:center}
+.stars svg{width:17px;height:17px;display:block}
+.stars .s-on{fill:var(--yellow);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.stars .s-off{fill:transparent;stroke:var(--muted);stroke-width:2;stroke-linejoin:round;opacity:.55}
+.rev{border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
+.rev:first-of-type{border-top:2px solid var(--ink)}
+.rev-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--fs-micro);font-weight:800}
+.rev-head time{color:var(--muted);font-weight:700}
+.rev-text{margin-top:6px;font-size:var(--fs-body)}
+.rate-empty{margin-top:6px;color:var(--muted);font-weight:700}
+
+/* four tabs have to sit on one row on a phone: equal columns, icon over label */
+@media (max-width:560px){
+  .dock{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:100%;padding:6px}
+  .dock .tab{flex-direction:column;gap:3px;min-width:0;min-height:54px;padding:6px 2px;font-size:11.5px}
+  .dock .tab svg{width:20px;height:20px}
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي">
+<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+</button>
+<main>
+<section class="panel" id="home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1">
+<div class="wrap wrap--narrow">
+<div class="band">
+<div class="halftone"></div>
+<h1>Prime</h1>
+<p class="handle">@ir0nprime</p>
+</div>
+<p class="about-line">أنا مجرد طالب في مرحلة الثانوية، بعمل أدوات بحل بيها مشاكل بتقابلني</p>
+<div class="about-photo"><img src="developer.jpg" alt="" width="300" height="375" decoding="async" fetchpriority="high"></div>
+<a class="btn btn--block" href="#apps" data-goto="apps" style="margin-top:22px">شوف المشاريع</a>
+<p class="eyebrow" style="margin-top:18px;text-align:center">Prime · 2026</p>
+</div>
+</section>
+<section class="panel" id="apps" role="tabpanel" aria-labelledby="tab-apps" tabindex="-1" hidden>
+<div class="wrap">
+<h2>الإصدارات</h2>
+<p class="lead" style="margin-top:6px">كل تطبيق في بلوك واحد: آخر إصدار نزل فعلًا، تاريخه، حجمه، والتحميل من هنا على طول.</p>
+<div class="stack" style="margin-top:18px">
+
+<article class="card" id="rel-hub" data-app="PrimeHub-">
+<div class="app-head">
+<img class="app-icon" src="primehub-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">
+<div>
+<h3>Prime Hub</h3>
+<p class="lead" style="font-size:var(--fs-micro);font-weight:700">حالات واتساب في معرضك</p>
+</div>
+</div>
+<p>بيحفظ حالات واتساب والصور والفيديو في معرض الموبايل، من غير إعلانات، ومن غير ما تفتح التطبيق كل شوية.</p>
+<div class="verrow">
+<span class="tag" data-version>الإصدار 1.9.3</span>
+<span class="chip">آخر إصدار</span>
+</div>
+<div class="meta">
+<span data-date>30 ديسمبر 2026</span>
+<span data-size dir="ltr">24.8 MB</span>
+<span>أندرويد</span>
+</div>
+<div class="bubble">
+<a class="btn btn--block" data-download href="/dl/PrimeHub.apk" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-dl"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></g><path class="i-ok" d="m4.5 12.5 5 5L19.5 6.5"/></svg>
+تحميل ملف APK
+</a>
+</div>
+<h3 style="margin-top:24px">لقطات من التطبيق</h3>
+<div class="shots shots--six">
+<figure><img src="hub-shot-1.webp" width="1080" height="1920" alt="Prime Hub — كل الحالات في مكان واحد" loading="lazy" decoding="async"><figcaption>كل الحالات في مكان واحد</figcaption></figure>
+<figure><img src="hub-shot-2.webp" width="1080" height="1920" alt="Prime Hub — تنزيل تلقائي للحالات الجديدة" loading="lazy" decoding="async"><figcaption>تنزيل تلقائي للحالات الجديدة</figcaption></figure>
+<figure><img src="hub-shot-3.webp" width="1080" height="1920" alt="Prime Hub — شاهد أي حالة بضغطة واحدة" loading="lazy" decoding="async"><figcaption>شاهد أي حالة بضغطة واحدة</figcaption></figure>
+<figure><img src="hub-shot-4.webp" width="1080" height="1920" alt="Prime Hub — تحميل ومشاركة" loading="lazy" decoding="async"><figcaption>تحميل ومشاركة</figcaption></figure>
+<figure><img src="hub-shot-5.webp" width="1080" height="1920" alt="Prime Hub — الإعدادات والمظهر" loading="lazy" decoding="async"><figcaption>الإعدادات والمظهر</figcaption></figure>
+<figure><img src="hub-shot-6.webp" width="1080" height="1920" alt="Prime Hub — حفظ الكل بضغطة واحدة" loading="lazy" decoding="async"><figcaption>حفظ الكل بضغطة واحدة</figcaption></figure></div>
+</article>
+
+<article class="card" id="rel-charge" data-app="PrimeCharge-">
+<div class="app-head">
+<img class="app-icon" src="primecharge-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">
+<div>
+<h3>Prime Charge</h3>
+<p class="lead" style="font-size:var(--fs-micro);font-weight:700">الشحن والحرارة على مزاجك</p>
+</div>
+</div>
+<p>بيتابع نسبة الشحن والحرارة، ويوينبهك أول ما توصل للنسبة اللي انت حددتها، وويدجت على الشاشة الرئيسية.</p>
+<div class="verrow">
+<span class="tag" data-version>الإصدار 2.41.0</span>
+<span class="chip">آخر إصدار</span>
+</div>
+<div class="meta">
+<span data-date>30 ديسمبر 2026</span>
+<span data-size dir="ltr">0.7 MB</span>
+<span>أندرويد</span>
+</div>
+<div class="bubble">
+<a class="btn btn--block" data-download href="/dl/PrimeCharge.apk" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-dl"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></g><path class="i-ok" d="m4.5 12.5 5 5L19.5 6.5"/></svg>
+تحميل ملف APK
+</a>
+</div>
+<h3 style="margin-top:24px">لقطات من التطبيق</h3>
+<div class="shots shots--two">
+<figure><img src="pc-shot-1.webp" width="1080" height="2340" alt="Prime Charge — شاشة الشحن في الوضع النهاري" loading="lazy" decoding="async"><figcaption>شاشة الشحن</figcaption></figure>
+<figure><img src="pc-shot-2.webp" width="1080" height="2340" alt="Prime Charge — نفس الشاشة في الوضع الليلي" loading="lazy" decoding="async"><figcaption>الوضع الليلي</figcaption></figure></div>
+</article>
+
+<article class="card" id="rel-sohba" data-app="Sohba-" data-repo="ir0nprime/sohba-releases">
+<div class="app-head">
+<img class="app-icon" src="sohba-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">
+<div>
+<h3>صحبة</h3>
+<p class="lead" style="font-size:var(--fs-micro);font-weight:700">حكايات قصيرة بغلاف وصوت</p>
+</div>
+</div>
+<p>حكايات قصيرة بغلاف وصوت، ولكل حكاية صفحة بمصادرها، تقرا وتسمع وتحفظ اللي يعجبك.</p>
+<div class="verrow">
+<span class="tag" data-version>الإصدار 1.22.2</span>
+<span class="chip">آخر إصدار</span>
+</div>
+<div class="meta">
+<span data-date>30 ديسمبر 2026</span>
+<span data-size dir="ltr">20.6 MB</span>
+<span>أندرويد</span>
+</div>
+<div class="bubble">
+<a class="btn btn--block" data-download href="https://github.com/ir0nprime/sohba-releases/releases/download/v1.22.2/Sohba-1.22.2.apk" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-dl"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></g><path class="i-ok" d="m4.5 12.5 5 5L19.5 6.5"/></svg>
+تحميل ملف APK
+</a>
+<a class="btn btn--block btn--ghost" href="https://prime-reviews.robinn101y.workers.dev/apps/sohba" rel="noopener noreferrer" style="margin-top:10px">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>
+قيّم صحبة واقرا المراجعات
+</a>
+</div>
+</article>
+
+<article class="card" id="rel-berlin">
+<div class="app-head">
+<span class="app-icon app-icon--glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8.5 18v3.5l4-3.5"/></svg></span>
+<div>
+<h3><span aria-hidden="true">𝑩𝑬𝑹𝑳𝑰𝑵</span><span class="sr">برلين</span></h3>
+</div>
+</div>
+<p>بوت مصري بيرد على أسئلتك في البرمجة والأمن والـAI — بمصري زي صاحبك.</p>
+<div class="bubble">
+<a class="btn btn--block" href="https://t.me/ber7in_bot" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+افتح البوت
+</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="panel" id="ratings" role="tabpanel" aria-labelledby="tab-ratings" tabindex="-1" hidden>
+<div class="wrap">
+<h2>التقييمات</h2>
+<p class="lead" style="margin-top:6px">التقييمات دي من ناس بتستخدم التطبيقات فعلًا.</p>
+<div class="stack" style="margin-top:18px">
+
+<article class="card" id="rate-hub" data-rate="prime-hub">
+<div class="app-head">
+<img class="app-icon" src="primehub-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<div>
+<h3>Prime Hub</h3>
+<p class="lead" style="font-size:var(--fs-micro);font-weight:700">حالات واتساب في معرضك</p>
+</div>
+</div>
+<div class="rate" data-rate-summary><b>—</b></div>
+<div data-rate-reviews></div>
+</article>
+
+<article class="card" id="rate-charge" data-rate="prime-charge">
+<div class="app-head">
+<img class="app-icon" src="primecharge-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<div>
+<h3>Prime Charge</h3>
+<p class="lead" style="font-size:var(--fs-micro);font-weight:700">الشحن والحرارة على مزاجك</p>
+</div>
+</div>
+<div class="rate" data-rate-summary><b>—</b></div>
+<div data-rate-reviews></div>
+</article>
+
+<article class="card" id="rate-sohba" data-rate="sohba">
+<div class="app-head">
+<img class="app-icon" src="sohba-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<div>
+<h3>صحبة</h3>
+<p class="lead" style="font-size:var(--fs-micro);font-weight:700">حكايات قصيرة بغلاف وصوت</p>
+</div>
+</div>
+<div class="rate" data-rate-summary><b>—</b></div>
+<div data-rate-reviews></div>
+</article>
+</div>
+</div>
+</section>
+<section class="panel" id="developer" role="tabpanel" aria-labelledby="tab-developer" tabindex="-1" hidden>
+<div class="wrap wrap--narrow">
+<div class="devcards">
+<article class="pcard">
+<div class="pcard-media"><img src="developer.jpg" alt="" width="300" height="375" decoding="async" fetchpriority="high"></div>
+<div class="pcard-body">
+<span class="pchip pchip--yellow">المطوّر</span>
+<h2 class="pcard-title" style="font-size:26px">Prime</h2>
+<p class="pcard-sub"><span>@ir0nprime</span></p>
+<p class="dev-quote"></p>
+</div>
+</article>
+<a class="pcard" href="https://ir0nprime.github.io/" rel="noopener noreferrer">
+<div class="pcard-media pcard-media--ico"><span class="pico pico--prime" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9.5h18"/><circle cx="6.2" cy="7" r=".9" fill="currentColor" stroke="none"/></svg></span></div>
+<div class="pcard-body"><h3 class="pcard-title">الموقع</h3><p class="pcard-sub"><span>ir0nprime.github.io</span></p></div>
+</a>
+<a class="pcard" href="https://github.com/ir0nprime" rel="noopener noreferrer">
+<div class="pcard-media pcard-media--ico"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.6 1 .6 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span></div>
+<div class="pcard-body"><h3 class="pcard-title">جيت هاب</h3><p class="pcard-sub"><span>ir0nprime</span></p></div>
+</a>
+<a class="pcard" href="https://www.instagram.com/ir0n_prime/" rel="noopener noreferrer">
+<div class="pcard-media pcard-media--ico"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></span></div>
+<div class="pcard-body"><h3 class="pcard-title">إنستجرام</h3><p class="pcard-sub"><span>@ir0n_prime</span></p></div>
+</a>
+<a class="pcard" href="https://t.me/IR0N_PRIME" rel="noopener noreferrer">
+<div class="pcard-media pcard-media--ico"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.1 12.7 2.6 11.3c-1-.3-1-1 .2-1.4l18-6.9c.8-.3 1.5.2 1.1 1.3z"/></svg></span></div>
+<div class="pcard-body"><h3 class="pcard-title">تيليجرام</h3><p class="pcard-sub"><span>@IR0N_PRIME</span></p></div>
+</a>
+<a class="pcard" href="https://www.youtube.com/@mofta7Elmobarmej" rel="noopener noreferrer">
+<div class="pcard-media pcard-media--ico"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg></span></div>
+<div class="pcard-body"><h3 class="pcard-title">يوتيوب</h3><p class="pcard-sub"><span>@mofta7Elmobarmej</span></p></div>
+</a>
+</div>
+</section>
+
+</main>
+<nav class="dockbar" aria-label="أقسام الموقع">
+<div class="dock" role="tablist" aria-orientation="horizontal">
+<a class="tab" id="tab-home" role="tab" aria-selected="true" aria-controls="home" href="#home" data-panel="home">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+الرئيسية
+</a>
+<a class="tab" id="tab-apps" role="tab" aria-selected="false" aria-controls="apps" href="#apps" data-panel="apps">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+المشاريع
+</a>
+<a class="tab" id="tab-ratings" role="tab" aria-selected="false" aria-controls="ratings" href="#ratings" data-panel="ratings" tabindex="-1"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg> التقييمات </a>
+<a class="tab" id="tab-developer" role="tab" aria-selected="false" aria-controls="developer" href="#developer" data-panel="developer" tabindex="-1">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></svg>
+المطوّر
+</a>
+</div>
+</nav>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = {};
+  document.querySelectorAll('.panel').forEach(function(p){ panels[p.id] = p; });
+  function show(name, focusTab){
+    if(!panels[name]) name = 'home';
+    tabs.forEach(function(t){
+      var on = t.dataset.panel === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if(on && focusTab) t.focus();
+    });
+    Object.keys(panels).forEach(function(k){
+      panels[k].hidden = (k !== name);
+      if(k === name) panels[k].scrollTop = 0;
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(e){ e.preventDefault(); show(t.dataset.panel); if(history.replaceState) history.replaceState(null,'','#'+t.dataset.panel); });
+    t.addEventListener('keydown', function(e){
+      var i = tabs.indexOf(t), n = null;
+      if(e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if(e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if(e.key === 'Home') n = tabs[0];
+      if(e.key === 'End') n = tabs[tabs.length - 1];
+      if(n){ e.preventDefault(); show(n.dataset.panel, true); if(history.replaceState) history.replaceState(null,'','#'+n.dataset.panel); }
+    });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(a.dataset.goto); if(history.replaceState) history.replaceState(null,'','#'+a.dataset.goto); });
+  });
+  function fromHash(){
+    var h = (location.hash || '').replace('#','');
+    if(h==='channel'||h==='contact') h='developer';
+    return panels[h] ? h : null;
+  }
+  var h0 = fromHash();
+  if(h0) show(h0);
+  window.addEventListener('hashchange', function(){ show(fromHash() || 'home'); });
+  window.addEventListener('pageshow', function(e){ if(e.persisted) show(fromHash() || 'home'); });
+})();
+</script>
+<script>
+(function(){
+  var DEFAULT_REPO='ir0nprime/prime-status-releases';
+  if(!window.fetch) return;
+  var cards=Array.prototype.slice.call(document.querySelectorAll('[data-app]'));
+  if(!cards.length) return;
+  function fmt(bytes){ return (Math.round(bytes/1048576*10)/10).toFixed(1)+' MB'; }
+  function ld(rel,apk){
+    var el=document.getElementById('ld-app');
+    if(!el) return;
+    try{
+      var d=JSON.parse(el.textContent), g=d['@graph']||[];
+      for(var i=0;i<g.length;i++){
+        if(g[i]['@type']==='SoftwareApplication'){
+          g[i].softwareVersion=String(rel.tag_name||'').replace(/^v/,'');
+          g[i].fileSize=fmt(apk.size).replace(' ','');
+          g[i].downloadUrl=location.origin+'/dl/PrimeHub.apk';
+          if(g[i].installUrl) delete g[i].installUrl;
+        }
+      }
+      el.textContent=JSON.stringify(d);
+    }catch(e){}
+  }
+
+  var DL_ON=true;
+  function dlHex(buf){ var b=new Uint8Array(buf), out='', i; for(i=0;i<b.length;i++){ out+=('0'+b[i].toString(16)).slice(-2); } return out; }
+  function dlLabel(el,text,state){
+    if(!el.__txt){ var tn=null; Array.prototype.slice.call(el.childNodes).forEach(function(n){ if(n.nodeType===3 && n.textContent.trim()) tn=n; }); if(!tn){ tn=document.createTextNode(''); el.appendChild(tn); } el.__txt=tn; }
+    el.__txt.textContent=text;
+    el.classList.remove('is-busy','is-done','is-fail');
+    if(state) el.classList.add('is-'+state);
+  }
+  function dlBar(el){ var b=el.querySelector('.dlbar'); if(!b){ b=document.createElement('span'); b.className='dlbar'; b.setAttribute('aria-hidden','true'); el.insertBefore(b,el.firstChild); } return b; }
+  function dlStart(el,st){
+    if(el.dataset.state==='busy') return;
+    el.dataset.state='busy';
+    var b=dlBar(el), total=st.size||0, got=0, chunks=[];
+    function pct(p){ b.style.width=(p>100?100:p)+'%'; }
+    pct(0); dlLabel(el,'بيتحمّل… 0%','busy');
+    fetch(st.mirror,{cache:'no-store'}).then(function(res){
+      if(!res.ok) throw new Error('http '+res.status);
+      var len=parseInt(res.headers.get('content-length')||'0',10);
+      if(len>0) total=len;
+      var reader=res.body.getReader();
+      function pump(){
+        return reader.read().then(function(r){
+          if(r.done) return;
+          chunks.push(r.value); got+=r.value.length;
+          if(total){ var p=Math.round(got*100/total); pct(p); dlLabel(el,'بيتحمّل… '+p+'%','busy'); }
+          else { dlLabel(el,'بيتحمّل…','busy'); }
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function(){
+      var buf=new Uint8Array(got), off=0, i;
+      for(i=0;i<chunks.length;i++){ buf.set(chunks[i],off); off+=chunks[i].length; }
+      if(total && got!==total) throw new Error('size');
+      if(st.size && got!==st.size) throw new Error('size-mismatch');
+      if(!st.digest) return {buf:buf};
+      if(!window.crypto||!crypto.subtle) throw new Error('nocrypto');
+      return crypto.subtle.digest('SHA-256',buf).then(function(d){
+        if(dlHex(d)!==st.digest) throw new Error('digest');
+        return {buf:buf};
+      });
+    }).then(function(r){
+      var blob=new Blob([r.buf],{type:'application/vnd.android.package-archive'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url; a.download=st.name||'app.apk'; a.rel='noopener';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); },60000);
+      pct(100); dlLabel(el,'الملف جاهز','done');
+      el.dataset.state='done';
+    }).catch(function(err){
+      el.dataset.state='fail'; pct(0);
+      var m=err&&err.message;
+      if(m==='digest'||m==='size-mismatch'){
+        dlLabel(el,'الملف بيتحدّث — جرّب بعد شوية','fail');
+      } else {
+        dlLabel(el,'التحميل اتقطع — دوس تاني','fail');
+      }
+    });
+  }
+  var repos={};
+  cards.forEach(function(c){ var rr=c.getAttribute('data-repo')||DEFAULT_REPO; repos[rr]=1; });
+  Object.keys(repos).forEach(function(rp){
+  fetch('https://api.github.com/repos/'+rp+'/releases?per_page=30',{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():null}).then(function(list){
+    if(!list||!list.length) return;
+    cards.forEach(function(card){
+      if((card.getAttribute('data-repo')||DEFAULT_REPO)!==rp) return;
+      var prefix=card.getAttribute('data-app');
+      if(!prefix) return;
+      var rel=null, apk=null;
+      for(var i=0;i<list.length;i++){
+        var hit=(list[i].assets||[]).filter(function(a){return String(a.name).indexOf(prefix)===0})[0];
+        if(hit){ rel=list[i]; apk=hit; break; }
+      }
+      if(!rel||!apk) return;
+      var v=String(rel.tag_name||'').replace(/^v/,'');
+      function each(sel,fn){ Array.prototype.forEach.call(card.querySelectorAll(sel),fn); }
+      if(v) each('[data-version]',function(el){el.textContent='الإصدار '+v});
+      each('[data-size]',function(el){el.textContent=fmt(apk.size)});
+      if(rel.published_at){
+        try{
+          var ds=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(new Date(rel.published_at));
+          each('[data-date]',function(el){el.textContent=ds});
+        }catch(e){}
+      }
+      if(apk.browser_download_url) each('[data-download]',function(el){el.setAttribute('href',apk.browser_download_url)});
+      var st={mirror:'/dl/'+String(prefix).replace(/-$/,'')+'.apk',size:apk.size,digest:String(apk.digest||'').replace(/^sha256:/,''),name:String(prefix).replace(/-$/,'')+'-'+String(rel.tag_name||'').replace(/^v/,'')+'.apk'};
+      each('[data-download]',function(el){
+        el.setAttribute('href',st.mirror);
+        if(el.__dlBound) return;
+        el.__dlBound=1;
+        el.addEventListener('click',function(ev){ if(!DL_ON) return; ev.preventDefault(); dlStart(el,st); });
+      });
+      if(prefix==='PrimeHub-') ld(rel,apk);
+    });
+  }).catch(function(){});
+  });
+})();</script>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  var root=document.documentElement;
+  var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  function stored(){try{return localStorage.getItem('theme');}catch(e){return null;}}
+  function paint(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    if(btn){
+      btn.setAttribute('aria-pressed',dark?'true':'false');
+      btn.setAttribute('aria-label',dark?'الوضع النهاري':'الوضع الليلي');
+      btn.title=btn.getAttribute('aria-label');
+    }
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute('content',dark?'#131316':'#F4F1E8');
+  }
+  if(btn){
+    btn.addEventListener('click',function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem('theme',next);}catch(e){}
+      paint();
+    });
+  }
+  if(mq){
+    var onChange=function(e){
+      if(stored()) return;
+      root.setAttribute('data-theme',e.matches?'dark':'light');
+      paint();
+    };
+    if(mq.addEventListener) mq.addEventListener('change',onChange);
+    else if(mq.addListener) mq.addListener(onChange);
+  }
+  paint();
+})();
+</script>
+
+<script>
+(function(){
+  var API = 'https://prime-reviews.robinn101y.workers.dev/api/v1/apps/';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-rate]'));
+  function starRow(n){
+    var out = '';
+    for (var i = 1; i <= 5; i++){
+      out += '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="' + (i <= n ? 's-on' : 's-off') +
+             '" d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+    }
+    return '<span class="stars" role="img" aria-label="' + n + ' من 5">' + out + '</span>';
+  }
+  function countLabel(n){
+    if (n === 0) return 'لسه مفيش تقييم';
+    if (n === 1) return 'تقييم واحد';
+    if (n === 2) return 'تقييمين';
+    if (n <= 10) return n + ' تقييمات';
+    return n + ' تقييم';
+  }
+  function day(iso){
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {day:'numeric', month:'long', year:'numeric'}).format(new Date(iso)); }
+    catch(e){ return (iso || '').slice(0, 10); }
+  }
+  function drawSummary(card, r){
+    var box = card.querySelector('[data-rate-summary]');
+    if (!box) return;
+    if (!r || !r.has_ratings || !r.count){
+      box.innerHTML = '<span class="rate-empty">' + countLabel(0) + '</span>';
+      return;
+    }
+    var avg = (Math.round(r.average * 10) / 10).toFixed(1);
+    box.innerHTML = '<b>' + avg + '</b>' + starRow(Math.round(r.average)) +
+                    '<small>' + countLabel(r.count) + '</small>';
+  }
+  function drawReviews(card, list){
+    var box = card.querySelector('[data-rate-reviews]');
+    if (!box) return;
+    if (!list || !list.length){ box.innerHTML = ''; return; }
+    box.innerHTML = list.map(function(rv){
+      var text = rv.text ? '<p class="rev-text"></p>' : '';
+      return '<div class="rev"><div class="rev-head">' + starRow(rv.stars) +
+             '<span></span><time>' + day(rv.created_at) + '</time></div>' + text + '</div>';
+    }).join('');
+    // text goes in through textContent so nothing in a review can become markup
+    var nodes = box.querySelectorAll('.rev');
+    for (var i = 0; i < nodes.length; i++){
+      var rv = list[i];
+      var nameEl = nodes[i].querySelector('.rev-head span');
+      if (nameEl) nameEl.textContent = rv.name || 'مستخدم';
+      var p = nodes[i].querySelector('.rev-text');
+      if (p) p.textContent = rv.text;
+    }
+  }
+  cards.forEach(function(card){
+    var slug = card.getAttribute('data-rate');
+    fetch(API + slug + '/rating', {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ drawSummary(card, j && j.ratings); })
+      .catch(function(){});
+    fetch(API + slug + '/reviews', {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ drawReviews(card, j && j.reviews); })
+      .catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>
