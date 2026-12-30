@@ -1,3 +1,4 @@
+# Mirrors the latest release asset of every app into dl/ (PrimeHub, PrimeCharge, Sohba).
 name: sync-apks
 
 on:
