@@ -335,11 +335,20 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 .pick label.on::after{color:#111}
 .pick label.hover{background:var(--yellow);opacity:.75}
 .pick label.hover::after{color:#111}
-/* no frame around the star, as he asked: focus shows as the star's own ink, never a ring */
-.pick input:focus-visible + label{outline:none}
-.pick input:focus-visible + label::after{color:var(--ink)}
+.pick input:focus-visible + label{outline:3px solid var(--ink);outline-offset:2px}
 .msg{margin:0;font-size:var(--fs-micro);font-weight:800;min-height:1em}
 .msg.bad{color:var(--red)}
+/* JARVIS: the mark stays red and gold on black; the frame around it is ours */
+.card.jarvis{display:flex;align-items:center;gap:clamp(14px,2.4vw,22px);flex-wrap:wrap}
+.jarvis-media{position:relative;flex:0 0 auto;width:190px;height:190px;background:#000;border:var(--bd);border-radius:var(--r-sm);overflow:hidden}
+.jarvis-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.jarvis-body{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.jarvis-body .pcard-title{margin:0}
+.jarvis-handle{direction:ltr;unicode-bidi:isolate;font-weight:800;color:var(--muted);font-size:var(--fs-micro)}
+.jarvis-body .btn{width:100%}
+@media(max-width:560px){.jarvis-media{width:100%;height:220px}}
+@media(max-width:560px){.card.jarvis{justify-content:center}}
+@media(max-width:640px){.panel>.wrap{padding-top:64px}}
 .msg.ok{color:var(--ink);font-weight:900}
 </style>
 </head>
@@ -387,19 +396,19 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <span class="proj-go" aria-hidden="true">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
 </span>
-</a><article class="card" id="rel-berlin">
-<div class="app-head">
-<span class="app-icon app-icon--glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8.5 18v3.5l4-3.5"/></svg></span>
-<div>
-<h3><span aria-hidden="true">𝑩𝑬𝑹𝑳𝑰𝑵</span><span class="sr">برلين</span></h3>
-</div>
-</div>
-<p>بوت مصري بيرد على أسئلتك في البرمجة والأمن والـAI — بمصري زي صاحبك.</p>
-<div class="bubble">
-<a class="btn btn--block" href="https://t.me/ber7in_bot" rel="noopener noreferrer">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
-افتح البوت
 </a>
+<a class="card proj" href="https://t.me/ber7in_bot" rel="noopener noreferrer">
+<img class="app-icon" src="jarvis-icon-192.png" width="56" height="56" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<span class="proj-t"><b>JARVIS</b><small>مساعد شخصي على تيليجرام</small></span>
+<span class="proj-go" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+</span>
+</a><article class="card jarvis" id="jarvis">
+<div class="jarvis-media"><img src="jarvis-logo-1024.png" alt="شعار JARVIS" width="1024" height="941" loading="lazy" decoding="async"></div>
+<div class="jarvis-body">
+<h3 class="pcard-title">JARVIS</h3>
+<p class="pcard-sub">مساعد شخصي على تيليجرام: بيرد بالمصري، وبيساعد في الكود والأمان والذكاء الاصطناعي. <span class="jarvis-handle">@ber7in_bot</span></p>
+<a class="btn btn--block" href="https://t.me/ber7in_bot" rel="noopener noreferrer">افتح على تيليجرام</a>
 </div>
 </article>
 
