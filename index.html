@@ -330,9 +330,15 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 .pick label::after{content:"★";display:grid;place-items:center;height:100%;font-size:19px;color:var(--muted)}
 .pick input:checked + label{background:var(--yellow)}
 .pick input:checked + label::after{color:#111}
+/* every star up to the one picked fills, so the number is readable at a glance */
+.pick label.on{background:var(--yellow)}
+.pick label.on::after{color:#111}
+.pick label.hover{background:var(--yellow);opacity:.75}
+.pick label.hover::after{color:#111}
 .pick input:focus-visible + label{outline:3px solid var(--prime);outline-offset:2px}
 .msg{margin:0;font-size:var(--fs-micro);font-weight:800;min-height:1em}
 .msg.bad{color:var(--red)}
+.msg.ok{color:var(--ink);font-weight:900}
 </style>
 </head>
 <body>
@@ -887,6 +893,36 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
     load(block);
     var form = block.querySelector('[data-rate-form]');
     if(!form) return;
+    var starInputs = form.querySelectorAll('.pick input');
+    var painted = 0;
+    function paintPick(n){
+      painted = n;
+      Array.prototype.forEach.call(starInputs, function(inp, i){
+        var lab = inp.nextElementSibling;
+        if(lab) lab.classList.toggle('on', i < n);
+      });
+    }
+    function chosen(){
+      var on = form.querySelector('.pick input:checked');
+      return on ? Number(on.value) : 0;
+    }
+    Array.prototype.forEach.call(starInputs, function(inp, i){
+      inp.addEventListener('change', function(){ paintPick(i+1); });
+      var lab = inp.nextElementSibling;
+      if(!lab) return;
+      lab.addEventListener('mouseenter', function(){
+        Array.prototype.forEach.call(starInputs, function(other, j){
+          other.nextElementSibling.classList.toggle('hover', j <= i);
+        });
+      });
+      lab.addEventListener('mouseleave', function(){
+        Array.prototype.forEach.call(starInputs, function(other){
+          other.nextElementSibling.classList.remove('hover');
+        });
+      });
+    });
+    form.addEventListener('reset', function(){ paintPick(0); });
+    paintPick(chosen());
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var msg = block.querySelector('[data-rate-msg]');
@@ -902,8 +938,9 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
         .then(function(res){
           btn.disabled = false;
           if(!res.ok){ msg.className='msg bad'; msg.textContent = (res.j && res.j.message) || 'مقدرتش أستقبل التقييم.'; return; }
-          msg.className='msg'; msg.textContent = 'اتسجل، شكرًا.';
+          msg.className='msg ok'; msg.textContent = 'اتسجل تقييمك، شكرًا.';
           form.reset();
+          paintPick(0);
           drawSummary(block.querySelector('[data-rate-summary]'), res.j && res.j.rating);
           load(block);
         })
