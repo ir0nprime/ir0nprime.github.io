@@ -335,7 +335,9 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 .pick label.on::after{color:#111}
 .pick label.hover{background:var(--yellow);opacity:.75}
 .pick label.hover::after{color:#111}
-.pick input:focus-visible + label{outline:3px solid var(--ink);outline-offset:2px}
+/* no frame around the star, as he asked: focus shows as the star's own ink, never a ring */
+.pick input:focus-visible + label{outline:none}
+.pick input:focus-visible + label::after{color:var(--ink)}
 .msg{margin:0;font-size:var(--fs-micro);font-weight:800;min-height:1em}
 .msg.bad{color:var(--red)}
 .msg.ok{color:var(--ink);font-weight:900}
