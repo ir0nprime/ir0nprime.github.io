@@ -114,7 +114,7 @@ main{position:relative;overflow:hidden;min-height:0}
 .panel>.wrap{margin-top:auto;margin-bottom:auto;width:100%}
 .panel[hidden]{display:none}
 html:not(.js) .panel:target{display:flex}
-.theme-toggle{position:fixed;top:12px;left:12px;z-index:60;width:40px;height:40px;display:grid;place-items:center;padding:0;border:var(--bd);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .12s ease}
+.theme-toggle{position:fixed;top:12px;inset-inline-start:12px;z-index:60;width:40px;height:40px;display:grid;place-items:center;padding:0;border:var(--bd);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .12s ease}
 .theme-toggle svg{width:18px;height:18px;display:block}
 html:not([data-theme="dark"]) .theme-toggle .i-sun{display:none}
 html[data-theme="dark"] .theme-toggle .i-moon{display:none}
@@ -335,7 +335,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 .pick label.on::after{color:#111}
 .pick label.hover{background:var(--yellow);opacity:.75}
 .pick label.hover::after{color:#111}
-.pick input:focus-visible + label{outline:3px solid var(--prime);outline-offset:2px}
+.pick input:focus-visible + label{outline:3px solid var(--ink);outline-offset:2px}
 .msg{margin:0;font-size:var(--fs-micro);font-weight:800;min-height:1em}
 .msg.bad{color:var(--red)}
 .msg.ok{color:var(--ink);font-weight:900}
@@ -421,7 +421,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
 كل المشاريع
 </a>
-<div class="card" style="margin-top:14px" data-app="PrimeHub-">
+<div class="card" style="margin-top:14px" data-app="PrimeHub-" data-latest="https://raw.githubusercontent.com/ir0nprime/prime-status-releases/main/latest.json">
 <div class="app-head">
 <img class="app-icon" src="primehub-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async">
 <div>
@@ -431,7 +431,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 </div>
 <p>بيحفظ حالات واتساب والصور والفيديو في معرض الموبايل، من غير إعلانات، ومن غير ما تفتح التطبيق كل شوية.</p>
 <div class="verrow">
-<span class="tag" data-version>الإصدار 1.9.3</span>
+<span class="tag" data-version>الإصدار 1.9.8</span>
 <span class="chip">آخر إصدار</span>
 </div>
 <div class="meta">
@@ -476,7 +476,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
 كل المشاريع
 </a>
-<div class="card" style="margin-top:14px" data-app="PrimeCharge-">
+<div class="card" style="margin-top:14px" data-app="PrimeCharge-" data-latest="https://raw.githubusercontent.com/ir0nprime/prime-status-releases/main/prime-charge/latest.json">
 <div class="app-head">
 <img class="app-icon" src="primecharge-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async">
 <div>
@@ -486,7 +486,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 </div>
 <p>بيتابع نسبة الشحن والحرارة، ويوينبهك أول ما توصل للنسبة اللي انت حددتها، وويدجت على الشاشة الرئيسية.</p>
 <div class="verrow">
-<span class="tag" data-version>الإصدار 2.41.0</span>
+<span class="tag" data-version>الإصدار 2.45.0</span>
 <span class="chip">آخر إصدار</span>
 </div>
 <div class="meta">
@@ -527,7 +527,7 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
 كل المشاريع
 </a>
-<div class="card" style="margin-top:14px" data-app="Sohba-" data-repo="ir0nprime/sohba-releases">
+<div class="card" style="margin-top:14px" data-app="Sohba-" data-repo="ir0nprime/sohba-releases" data-latest="https://raw.githubusercontent.com/ir0nprime/sohba-releases/main/latest.json">
 <div class="app-head">
 <img class="app-icon" src="sohba-icon.png" width="60" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async">
 <div>
@@ -537,16 +537,16 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
 </div>
 <p>حكايات قصيرة بغلاف وصوت، ولكل حكاية صفحة بمصادرها، تقرا وتسمع وتحفظ اللي يعجبك.</p>
 <div class="verrow">
-<span class="tag" data-version>الإصدار 1.22.2</span>
+<span class="tag" data-version>الإصدار 1.29.4</span>
 <span class="chip">آخر إصدار</span>
 </div>
 <div class="meta">
 <span data-date>30 ديسمبر 2026</span>
-<span data-size dir="ltr">20.6 MB</span>
+<span data-size dir="ltr">19.9 MB</span>
 <span>أندرويد</span>
 </div>
 <div class="bubble">
-<a class="btn btn--block" data-download href="https://github.com/ir0nprime/sohba-releases/releases/download/v1.22.2/Sohba-1.22.2.apk" rel="noopener noreferrer">
+<a class="btn btn--block" data-download href="https://github.com/ir0nprime/sohba-releases/releases/download/v1.29.4/Sohba-1.29.4.apk" rel="noopener noreferrer">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-dl"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></g><path class="i-ok" d="m4.5 12.5 5 5L19.5 6.5"/></svg>
 تحميل ملف APK
 </a>
@@ -752,6 +752,33 @@ nav.dockbar{background:transparent;padding:0 0 max(16px,env(safe-area-inset-bott
     });
   }
   var repos={};
+  function fmtDate(ms){ try{ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(new Date(ms)); }catch(e){ return ''; } }
+  function applyLatest(card){
+    var url=card.getAttribute('data-latest');
+    var prefix=card.getAttribute('data-app');
+    if(!url||!prefix) return;
+    var app=String(prefix).replace(/-$/,'');
+    function each(sel,fn){ Array.prototype.forEach.call(card.querySelectorAll(sel),fn); }
+    fetch(url+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      if(!j||!j.versionName||!j.apkUrl) return;
+      each('[data-version]',function(el){ el.textContent='الإصدار '+j.versionName; });
+      var mirror='/dl/'+app+'.apk';
+      var st={mirror:mirror,size:0,digest:String(j.sha256||'').replace(/^sha256:/,''),name:app+'-'+j.versionName+'.apk'};
+      each('[data-download]',function(el){
+        el.setAttribute('href',mirror);
+        if(el.__dlBound) return;
+        el.__dlBound=1;
+        el.addEventListener('click',function(ev){ if(!DL_ON) return; ev.preventDefault(); dlStart(el,st); });
+      });
+      fetch(mirror,{method:'HEAD',cache:'no-store'}).then(function(r){
+        var n=Number(r.headers.get('content-length')||0);
+        if(n>0){ st.size=n; each('[data-size]',function(el){ el.textContent=fmt(n); }); }
+        var lm=Date.parse(r.headers.get('last-modified')||'');
+        if(lm){ var ds=fmtDate(lm); if(ds) each('[data-date]',function(el){ el.textContent=ds; }); }
+      }).catch(function(){});
+    }).catch(function(){});
+  }
+  cards.forEach(applyLatest);
   cards.forEach(function(c){ var rr=c.getAttribute('data-repo')||DEFAULT_REPO; repos[rr]=1; });
   Object.keys(repos).forEach(function(rp){
   fetch('https://api.github.com/repos/'+rp+'/releases?per_page=30',{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():null}).then(function(list){
